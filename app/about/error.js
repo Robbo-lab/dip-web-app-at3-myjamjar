@@ -3,7 +3,7 @@
 export default function Error({ error, reset }) {
   return (
     <section className="flex min-h-[60vh] flex-col items-start justify-center gap-6 py-10">
-      <p className="font-mono text-7xl font-semibold text-red-600">Error</p>
+      <p className="font-mono text-7xl font-semibold text-clay-500">Error</p>
       <h1 className="text-4xl font-semibold tracking-tight text-ash-950 md:text-5xl">
         This page could not be loaded.
       </h1>

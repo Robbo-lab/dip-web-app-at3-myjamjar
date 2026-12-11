@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import api from "@/lib/api";
+import JarLoader from "@/components/JarLoader";
+import Notice from "@/components/Notice";
 import PageHeader, { Highlight } from "@/components/PageHeader";
 
 const PAGE_SIZE = 5;
@@ -43,9 +45,8 @@ export default function UsersPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[50vh] flex-col items-center justify-center text-center">
-        <div className="h-10 w-10 animate-spin rounded-full border-4 border-ash-200 border-t-clay-500" />
-        <p className="mt-4 font-mono text-sm text-ash-500">GET /users …</p>
+      <div className="flex min-h-[50vh] items-center justify-center">
+        <JarLoader label="GET /users …" />
       </div>
     );
   }
@@ -67,17 +68,15 @@ export default function UsersPage() {
       />
 
       {error && (
-        <div className="rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-800">
-          <p className="font-semibold">This data could not be loaded.</p>
-          <p>{error}</p>
-        </div>
+        <Notice type="error" title="This data could not be loaded.">
+          {error}
+        </Notice>
       )}
 
       {!error && success && (
-        <div className="rounded-2xl border border-green-200 bg-green-50 px-5 py-4 text-sm text-green-800">
-          <p className="font-semibold">Status</p>
-          <p>{success}</p>
-        </div>
+        <Notice type="success" title="Status">
+          {success}
+        </Notice>
       )}
 
       <section className="space-y-6">

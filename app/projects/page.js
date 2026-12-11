@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import api from "@/lib/api";
+import Notice from "@/components/Notice";
 import PageHeader, { Highlight } from "@/components/PageHeader";
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -89,24 +90,22 @@ export default function ProjectsPage() {
       />
 
       {error && (
-        <div className="rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-800">
-          <p className="font-semibold">This action could not be completed.</p>
-          <p>{error}</p>
-        </div>
+        <Notice type="error" title="This action could not be completed.">
+          {error}
+        </Notice>
       )}
 
       {!error && success && (
-        <div className="rounded-2xl border border-green-200 bg-green-50 px-5 py-4 text-sm text-green-800">
-          <p className="font-semibold">Status</p>
-          <p>{success}</p>
-        </div>
+        <Notice type="success" title="Status">
+          {success}
+        </Notice>
       )}
 
       <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
         <form
           onSubmit={handleSubmit}
           className={`space-y-6 rounded-[2rem] p-7 md:p-8 lg:sticky lg:top-28 ${
-            editing ? "bg-clay-50 ring-2 ring-clay-500" : "bg-ash-50"
+            editing ? "bg-ash-50 ring-2 ring-clay-500" : "bg-ash-50"
           }`}
         >
           <div className="space-y-2">
@@ -200,7 +199,9 @@ export default function ProjectsPage() {
                 <li
                   key={project.id}
                   className={`grid grid-cols-[auto_1fr] gap-x-6 gap-y-4 border-b border-ash-200 py-7 md:grid-cols-[auto_1fr_auto] md:px-4 ${
-                    editing === project.id ? "bg-clay-50" : "hover:bg-ash-50"
+                    editing === project.id
+                      ? "shadow-[inset_3px_0_0_var(--color-clay-500)]"
+                      : "hover:bg-ash-50"
                   }`}
                 >
                   <span className="font-mono text-3xl font-semibold text-clay-500">
@@ -232,7 +233,7 @@ export default function ProjectsPage() {
                     </button>
                     <button
                       onClick={() => handleDelete(project.id)}
-                      className="inline-flex items-center justify-center rounded-[0.75rem] border border-red-700 bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-[0_8px_18px_rgba(10,10,10,0.06)] hover:bg-red-700"
+                      className="inline-flex items-center justify-center rounded-[0.75rem] border border-red-700 bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-[0_8px_18px_rgba(10,10,10,0.06)] hover:border-ash-950 hover:bg-ash-950"
                     >
                       Delete
                     </button>

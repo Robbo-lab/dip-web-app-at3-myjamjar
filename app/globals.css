@@ -154,14 +154,43 @@ textarea::placeholder {
   box-shadow: 0 6px 16px rgba(10, 10, 10, 0.04);
 
   &:hover:not(:disabled) {
-    background: var(--accent-soft);
-    border-color: var(--accent-strong);
-    color: #c73e07;
+    background: var(--foreground);
+    border-color: var(--foreground);
+    color: #ffffff;
   }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+}
+
+/* JarLoader: jam fills the jar from the bottom, holds, then drains. */
+@keyframes jar-fill {
+  0% {
+    transform: scaleY(0);
+  }
+  55% {
+    transform: scaleY(1);
+  }
+  75% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(0);
+  }
+}
+
+.jar-fill {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: jar-fill 2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jar-fill {
+    animation: none;
+    transform: scaleY(0.6);
   }
 }
