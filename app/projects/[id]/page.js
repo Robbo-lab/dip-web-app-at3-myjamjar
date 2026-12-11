@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import api from "@/lib/api";
 import JarIcon from "@/components/JarIcon";
 
-// export const runtime = "edge";
+// Render on every request so new and edited projects always show.
+export const dynamic = "force-dynamic";
 
 async function getProject(id) {
   try {
@@ -19,9 +20,6 @@ async function getProject(id) {
 
 export default async function ProjectDetail({ params }) {
   const { id } = await params;
-  if (id === PLACEHOLDER_ID) {
-    notFound();
-  }
   const project = await getProject(id);
   const createdAt = project.created?.human || project.created_at;
 
@@ -87,27 +85,4 @@ export default async function ProjectDetail({ params }) {
       </dl>
     </div>
   );
-}
-
-// `output: "export"` fails the build if no project pages are generated, so
-// fall back to one placeholder page (rendered as "not found") when the API
-// is unavailable.
-const PLACEHOLDER_ID = "unavailable";
-
-export async function generateStaticParams() {
-  if (!process.env.NEXT_PUBLIC_API_URL || !process.env.NEXT_PUBLIC_API_TOKEN) {
-    console.warn("Project API env vars not set; skipping project pages.");
-    return [{ id: PLACEHOLDER_ID }];
-  }
-  try {
-    const res = await api.get("/projects");
-    const projects = res.data.data || res.data || [];
-    const params = projects
-      .filter((project) => project?.id)
-      .map((project) => ({ id: project.id.toString() }));
-    return params.length > 0 ? params : [{ id: PLACEHOLDER_ID }];
-  } catch (error) {
-    console.warn("Unable to pre-generate project pages:", error.message);
-    return [{ id: PLACEHOLDER_ID }];
-  }
 }

@@ -1,4 +1,7 @@
-name: Lint and Deploy
+name: Lint and Build
+
+# Deployment is handled by Vercel. This workflow checks that every push
+# to master lints cleanly and builds.
 
 on:
   push:
@@ -7,14 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  actions: read
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
 
 jobs:
   lint:
@@ -58,27 +54,5 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v6
-
-      - name: Build static site
-        run: |
-          npm run build
-          touch out/.nojekyll
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: ./out
-          include-hidden-files: true
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+      - name: Build
+        run: npm run build
