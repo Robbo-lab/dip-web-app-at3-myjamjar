@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import JarIcon from "@/components/JarIcon";
+
 import "./globals.css";
 
 const navigation_links = [
@@ -33,18 +35,18 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className="min-h-screen text-slate-950 antialiased">
-        <header className="sticky top-0 z-20 border-b border-white/50 bg-white/70 backdrop-blur-xl">
+      <body className="min-h-screen text-ash-950 antialiased">
+        <header className="sticky top-0 z-20 border-b border-ash-200 bg-white/90 backdrop-blur-xl">
           <div className="page-shell flex flex-wrap items-center justify-between gap-4 py-4 md:flex-nowrap md:gap-8">
             <Link href="/" className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-teal-600 text-sm font-bold text-white shadow-lg shadow-teal-950/15">
-                AT3
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-ash-950 shadow-lg shadow-clay-950/20">
+                <JarIcon />
               </span>
               <span>
-                <span className="block text-xs font-semibold uppercase tracking-[0.2em] text-teal-700">
+                <span className="block text-xs font-semibold uppercase tracking-[0.2em] text-clay-700">
                   NMTAFE Project
                 </span>
-                <span className="block text-lg font-semibold text-slate-950">
+                <span className="block text-lg font-semibold text-ash-950">
                   Next.js Frontend
                 </span>
               </span>
@@ -53,12 +55,12 @@ export default function RootLayout({ children }) {
               className="flex flex-1 flex-wrap items-center justify-end gap-2"
               aria-label="Primary"
             >
-              <div className="flex flex-wrap items-center gap-1 border-l border-slate-200 pl-4 md:gap-2 md:pl-6">
+              <div className="flex flex-wrap items-center gap-1 border-l border-ash-200 pl-4 md:gap-2 md:pl-6">
                 {navigation_links.map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-950"
+                    className="rounded-lg px-3 py-2 text-sm font-medium text-ash-600 hover:bg-ash-100 hover:text-ash-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ash-950"
                   >
                     {link.label}
                   </Link>
@@ -70,9 +72,9 @@ export default function RootLayout({ children }) {
 
         <main className="page-shell py-10 md:py-14">{children}</main>
 
-        <footer className="border-t border-slate-200/70 bg-white/60 backdrop-blur-xl">
-          <div className="page-shell py-6 text-center text-sm text-slate-500">
-            © 2026 <strong className="text-slate-700">AT3 Next.js App</strong>.
+        <footer className="bg-ash-950">
+          <div className="page-shell py-6 text-center text-sm text-ash-400">
+            © 2026 <strong className="text-clay-400">AT3 Next.js App</strong>.
           </div>
         </footer>
       </body>
