@@ -17,7 +17,7 @@ export default function About() {
           {[
             ["Next.js 16", "App Router, streaming boundaries, and modern build tooling."],
             ["Tailwind CSS", "Utility-first styling for tighter spacing, hierarchy, and consistency."],
-            ["API exploration", "Users, projects, and NASA demo flows to exercise async UI states."],
+            ["API exploration", "Users and projects flows to exercise async UI states."],
           ].map(([title, copy]) => (
             <div
               key={title}

@@ -6,7 +6,6 @@ const navigation_links = [
   { href: "/", label: "Home" },
   { href: "/users", label: "Users" },
   { href: "/projects", label: "Projects" },
-  { href: "/nasa-api", label: "NASA API" },
   { href: "/about", label: "About" },
 ];
 
@@ -15,10 +14,10 @@ export const metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
   ),
   title: "API Integrated Next.js App",
-  description: "A Next.js frontend for users, projects, and NASA API pages.",
+  description: "A Next.js frontend for users and projects.",
   openGraph: {
     title: "MyJamJar NextJS Projects App",
-    description: "A Next.js frontend for users, projects, and NASA API pages.",
+    description: "A Next.js frontend for users and projects.",
     images: [
       {
         url: "/logo.png",
