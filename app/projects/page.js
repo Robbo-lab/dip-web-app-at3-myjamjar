@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import api from "@/lib/api";
+import JarLoader from "@/components/JarLoader";
 import Notice from "@/components/Notice";
 import PageHeader, { Highlight } from "@/components/PageHeader";
 
@@ -10,6 +11,7 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export default function ProjectsPage() {
   const [projects, setProjects] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [form, setForm] = useState({ name: "", description: "" });
   const [editing, setEditing] = useState(null);
   const [error, setError] = useState(null);
@@ -32,7 +34,7 @@ export default function ProjectsPage() {
   };
 
   useEffect(() => {
-    fetchProjects();
+    fetchProjects().finally(() => setLoading(false));
   }, []);
 
   const handleSubmit = (e) => {
@@ -84,7 +86,7 @@ export default function ProjectsPage() {
         }
         description="Create, update, and review project records from one screen."
         stat={{
-          value: String(projects.length).padStart(2, "0"),
+          value: loading ? "--" : String(projects.length).padStart(2, "0"),
           label: "Projects",
         }}
       />
@@ -183,7 +185,11 @@ export default function ProjectsPage() {
             <p className="text-sm text-ash-500">Select one to view details.</p>
           </div>
 
-          {projects.length === 0 ? (
+          {loading ? (
+            <div className="rounded-[2rem] border-2 border-dashed border-ash-200 px-6 py-14">
+              <JarLoader label="GET /projects …" />
+            </div>
+          ) : projects.length === 0 ? (
             <div className="rounded-[2rem] border-2 border-dashed border-ash-200 px-6 py-14 text-center">
               <p className="font-mono text-4xl font-semibold text-clay-500">00</p>
               <p className="mt-3 text-lg font-semibold text-ash-950">
